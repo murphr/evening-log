@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Evening log</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1e1a2c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Evening log">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#1e1a2c;--band:#28233a;--card:#2f2944;--line:#433b5e;--ink:#f1ece4;--soft:#b9b1c9;--acc:#ff9a7a;--sup:#a99be0;--yes:#ff9a7a;--part:#a3657a;--no:#4b4266}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+header{background:var(--band);border-bottom:1px solid var(--line)}
+.wrap{max-width:760px;margin:0 auto;padding:0 18px}
+.top{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:26px 0 0}
+h1{font:600 clamp(32px,6vw,46px)/1.05 Fraunces,Georgia,serif;margin:0}
+.sub{color:var(--soft);margin:6px 0 0}
+nav{display:flex;gap:4px;margin-top:18px}
+nav button{background:none;border:0;color:var(--soft);font:500 16px "DM Sans",sans-serif;padding:12px 16px;min-height:44px;border-bottom:3px solid transparent;cursor:pointer}
+nav button[aria-selected=true]{color:var(--ink);border-color:var(--acc)}
+main{padding:22px 0 60px}
+section.q{background:var(--card);border-radius:14px;padding:18px;margin-bottom:14px}
+h2{font:600 20px/1.2 Fraunces,Georgia,serif;margin:0 0 4px}
+h3{font:600 18px/1.25 Fraunces,Georgia,serif;margin:0 0 10px}
+.hint{color:var(--soft);font-size:14px;margin:0 0 12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:transparent;color:var(--ink);border:1.5px solid var(--line);border-radius:999px;padding:9px 16px;min-height:44px;font:500 15px "DM Sans",sans-serif;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#2a1b20}
+.scale{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.scale button{min-height:48px;border-radius:10px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font:600 17px "DM Sans",sans-serif;cursor:pointer}
+.scale button[aria-pressed=true]{background:var(--sup);border-color:var(--sup);color:#1e1a2c}
+.ends{display:flex;justify-content:space-between;color:var(--soft);font-size:13px;margin-top:4px}
+.row2{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.row2 section.q{margin:0}
+.ft{border:2px solid var(--acc)}
+.ft .chip{font-size:16px;padding:10px 22px}
+.intent{background:var(--bg);border-left:3px solid var(--sup);padding:10px 12px;border-radius:6px;margin:0 0 12px;font-style:italic}
+input[type=text],textarea,input[type=date]{width:100%;background:var(--bg);color:var(--ink);border:1.5px solid var(--line);border-radius:10px;padding:11px 12px;font:16px "DM Sans",sans-serif}
+textarea{min-height:76px;resize:vertical}
+:focus-visible{outline:3px solid var(--sup);outline-offset:2px}
+.blk{margin-top:14px}
+.hide{display:none!important}
+.bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:18px}
+.save{background:var(--acc);color:#2a1b20;border:0;border-radius:12px;padding:14px 28px;min-height:52px;font:700 17px "DM Sans",sans-serif;cursor:pointer}
+.ghost{background:transparent;color:var(--soft);border:1.5px solid var(--line);border-radius:10px;padding:10px 16px;min-height:44px;font:500 15px "DM Sans",sans-serif;cursor:pointer}
+#msg{color:var(--soft)}
+.dateline{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px;color:var(--soft)}
+.dateline input{width:auto}
+.status{font-size:13px;color:var(--soft);padding:8px 0 0}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:14px}
+.fig{background:var(--card);border-radius:14px;padding:14px 16px}
+.fig b{display:block;font:600 34px/1.1 Fraunces,Georgia,serif;color:var(--acc)}
+.fig span{color:var(--soft);font-size:14px}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;margin-top:6px}
+.cal div{aspect-ratio:1;border-radius:6px;background:transparent;border:1px dashed var(--line);font-size:11px;color:var(--soft);display:flex;align-items:flex-end;justify-content:flex-end;padding:3px 5px}
+.cal .y{background:var(--yes);border:0;color:#2a1b20}
+.cal .p{background:var(--part);border:0;color:var(--ink)}
+.cal .n{background:var(--no);border:0}
+.cal .e{background:var(--line);border:0}
+.cal .today{outline:2px solid var(--ink)}
+.wk{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;color:var(--soft);font-size:12px;text-align:center}
+.key{display:flex;flex-wrap:wrap;gap:14px;color:var(--soft);font-size:13px;margin-top:10px}
+.key i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.hb{display:grid;grid-template-columns:8.5em minmax(0,1fr) 3.2em;align-items:center;gap:10px;margin:8px 0;font-size:15px}
+.hb .t{height:12px;background:var(--bg);border-radius:6px;overflow:hidden}
+.hb .t i{display:block;height:100%;background:var(--acc);border-radius:6px}
+.hb .t i.s{background:var(--sup)}
+.hb em{font-style:normal;text-align:right;color:var(--soft)}
+.cmp{border-top:1px solid var(--line);padding:12px 0}
+.cmp:first-of-type{border:0}
+.cmp .h{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.cmp .h small{color:var(--soft)}
+.thin{opacity:.55}
+.list{list-style:none;padding:0;margin:0}
+.list li{border-top:1px solid var(--line);padding:12px 0;display:flex;gap:12px;align-items:flex-start;justify-content:space-between}
+.list li:first-child{border:0}
+.list .d{font-weight:700}
+.list .m{color:var(--soft);font-size:14px}
+.pill{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:2px 9px;margin-left:6px}
+.pill.y{background:var(--yes);color:#2a1b20}.pill.p{background:var(--part)}.pill.n{background:var(--no)}
+.empty{color:var(--soft);text-align:center;padding:40px 10px}
+@media(prefers-reduced-motion:no-preference){.chip,.scale button,.save{transition:background .15s,border-color .15s}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="top"><div><h1>Evening log</h1><p class="sub">Two minutes. Be honest, not impressive.</p></div></div>
+  <nav role="tablist">
+    <button role="tab" id="t-log" aria-selected="true">Tonight</button>
+    <button role="tab" id="t-pat" aria-selected="false">Patterns</button>
+  </nav>
+</div></header>
+
+<main class="wrap">
+<div id="v-log">
+  <div class="dateline"><label for="date">Logging for</label><input type="date" id="date"><span id="exists"></span></div>
+
+  <section class="q ft">
+    <h2>Did you follow through today?</h2>
+    <div id="intentBox"></div>
+    <div class="chips" id="ft"></div>
+    <div id="whyBox" class="blk hide">
+      <p class="hint">What got in the way? Pick any.</p>
+      <div class="chips" id="why"></div>
+    </div>
+  </section>
+
+  <section class="q">
+    <h2>What did you practise?</h2>
+    <p class="hint">Tap everything you actually did today.</p>
+    <div class="chips" id="pr"></div>
+    <input type="text" id="other" class="blk hide" placeholder="What was the other practice?" maxlength="80">
+  </section>
+
+  <section class="q">
+    <h2>Which of your values did you act on?</h2>
+    <div id="valSet" class="hide">
+      <p class="hint">Name up to five values. Your values workbook ends with these; change them any time.</p>
+      <div id="valIns"></div>
+      <div class="bar" style="margin-top:10px"><button type="button" class="ghost" id="valSave">Use these values</button></div>
+    </div>
+    <div id="valPick"><p class="hint">Tap the ones you lived today. <button type="button" class="ghost" id="valEdit" style="min-height:32px;padding:4px 10px;font-size:13px">Edit names</button></p><div class="chips" id="vals"></div></div>
+  </section>
+
+  <div class="row2">
+    <section class="q"><h2>Energy</h2><div class="scale" id="en"></div><div class="ends"><span>drained</span><span>full</span></div></section>
+    <section class="q"><h2>Mood</h2><div class="scale" id="md"></div><div class="ends"><span>low</span><span>good</span></div></section>
+  </div>
+
+  <section class="q" style="margin-top:14px">
+    <h2>Tomorrow I intend to…</h2>
+    <p class="hint">One small, specific thing. You will see it here tomorrow night.</p>
+    <input type="text" id="tom" maxlength="160" placeholder="e.g. Sit for 10 minutes before checking my phone">
+  </section>
+
+  <section class="q">
+    <h2>Anything else? <span class="hint" style="font:400 14px 'DM Sans'">optional</span></h2>
+    <textarea id="note" maxlength="2000" placeholder="One line is enough"></textarea>
+  </section>
+
+  <div class="bar"><button class="save" id="save">Save tonight</button><span id="msg" role="status"></span></div>
+  <p class="status" id="store"></p>
+</div>
+
+<div id="v-pat" class="hide">
+  <div class="figs" id="figs"></div>
+  <section class="q"><h3>Follow-through, last six weeks</h3><div class="wk" id="wkh"></div><div class="cal" id="cal"></div>
+    <div class="key"><span><i style="background:var(--yes)"></i>Yes</span><span><i style="background:var(--part)"></i>Partly</span><span><i style="background:var(--no)"></i>No</span><span><i style="background:var(--line)"></i>Logged, not rated</span></div></section>
+  <section class="q"><h3>Mood on days with and without each practice</h3><p class="hint" id="cmpHint"></p><div id="cmp"></div></section>
+  <section class="q"><h3>Energy and mood on days you lived each value</h3><p class="hint">Faded rows have fewer than 5 nights on one side.</p><div id="vcmp"></div></section>
+  <div class="row2">
+    <section class="q"><h3>Follow-through by weekday</h3><div id="wd"></div></section>
+    <section class="q"><h3>What gets in the way most</h3><div id="bl"></div></section>
+  </div>
+  <section class="q" style="margin-top:14px"><h3>Recent entries</h3><ul class="list" id="recent"></ul>
+    <div class="bar"><button class="ghost" id="copy">Copy entries for my Claude log</button><span id="cmsg" class="hint" style="margin:0"></span></div></section>
+</div>
+</main>
+
+<script>
+{
+const PRACTICES=["Meditation","Journaling","Therapy","Indigenous-rooted practice","Movement","Time outside","Other"];
+const FT=[["yes","Yes"],["partly","Partly"],["no","No"]];
+const WHY=["Tired","Distracted","Emotions took over","Other people","Forgot","Avoided it","Plan was too big","Something came up"];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const pad=n=>String(n).padStart(2,"0");
+const ymd=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
+const parse=s=>{const[a,b,c]=s.split("-").map(Number);return new Date(a,b-1,c)};
+const addDays=(s,n)=>{const d=parse(s);d.setDate(d.getDate()+n);return ymd(d)};
+const nice=s=>parse(s).toLocaleDateString(undefined,{weekday:"short",month:"short",day:"numeric"});
+const today=()=>ymd(new Date());
+
+let entries={};   // date -> entry
+let db=null, mode="local", f=blank(today());
+
+let valueNames=[];
+function blank(date){return{date,values:[],practices:[],other:"",energy:0,mood:0,follow:"",blockers:[],intended:"",tomorrow:"",note:""}}
+
+/* ---------- storage ---------- */
+const LK="evening-log-v1";
+function loadLocal(){try{const j=JSON.parse(localStorage.getItem(LK)||"{}");if(j&&typeof j==="object")entries=j}catch(e){}}
+function saveLocal(){try{localStorage.setItem(LK,JSON.stringify(entries))}catch(e){}}
+loadLocal();
+try{valueNames=JSON.parse(localStorage.getItem(LK+"-values")||"[]")}catch(e){}
+function renderValues(editing){
+  const set=editing||!valueNames.length;
+  $("valSet").classList.toggle("hide",!set);$("valPick").classList.toggle("hide",set);
+  if(set)$("valIns").innerHTML=[0,1,2,3,4].map(i=>`<input type="text" maxlength="40" placeholder="Value ${i+1}" style="margin-bottom:8px">`).join("");
+  if(set)[...$("valIns").children].forEach((el,i)=>el.value=valueNames[i]||"");
+  chips($("vals"),valueNames,f.values||[],true);
+}
+async function saveValues(){
+  valueNames=[...$("valIns").children].map(el=>el.value.trim()).filter(Boolean).slice(0,5);
+  try{localStorage.setItem(LK+"-values",JSON.stringify(valueNames))}catch(e){}
+  if(db)try{await db.doc("settings/values").set({names:valueNames,updatedAt:new Date().toISOString()})}catch(e){}
+  renderValues(false);
+}
+
+/* ---------- form ---------- */
+function chips(el,items,sel,multi){
+  el.innerHTML=items.map(it=>{const[v,l]=Array.isArray(it)?it:[it,it];const on=multi?sel.includes(v):sel===v;return`<button type="button" class="chip" data-v="${esc(v)}" aria-pressed="${on}">${esc(l)}</button>`}).join("");
+}
+function scale(el,val){el.innerHTML=[1,2,3,4,5].map(n=>`<button type="button" data-v="${n}" aria-pressed="${val===n}" aria-label="${n} of 5">${n}</button>`).join("")}
+
+function prevIntention(date){
+  const y=entries[addDays(date,-1)];
+  return y&&y.tomorrow?y.tomorrow:"";
+}
+function renderForm(){
+  $("date").value=f.date;
+  $("exists").textContent=entries[f.date]?"· editing saved entry":"";
+  const intended=f.intended||prevIntention(f.date);
+  $("intentBox").innerHTML=intended
+    ?`<p class="hint">Last night you intended:</p><p class="intent" id="intentTxt"></p>`
+    :`<p class="hint">No intention was set last night. What did you mean to do today?</p><input type="text" id="intentIn" maxlength="160" placeholder="What you meant to do" style="margin-bottom:12px">`;
+  if(intended&&$("intentTxt"))$("intentTxt").textContent=intended;
+  if($("intentIn")){$("intentIn").value=f.intended;$("intentIn").oninput=e=>{f.intended=e.target.value}}
+  chips($("ft"),FT,f.follow,false);
+  $("whyBox").classList.toggle("hide",!(f.follow==="partly"||f.follow==="no"));
+  chips($("why"),WHY,f.blockers,true);
+  chips($("pr"),PRACTICES,f.practices,true);
+  $("other").classList.toggle("hide",!f.practices.includes("Other"));
+  $("other").value=f.other;
+  scale($("en"),f.energy);scale($("md"),f.mood);
+  renderValues(false);
+  $("tom").value=f.tomorrow;$("note").value=f.note;
+}
+function load(date){f=entries[date]?{...blank(date),...structuredClone(entries[date])}:blank(date);renderForm();$("msg").textContent=""}
+
+$("date").onchange=e=>{if(e.target.value)load(e.target.value)};
+$("ft").onclick=e=>{const b=e.target.closest("button");if(!b)return;f.follow=f.follow===b.dataset.v?"":b.dataset.v;if(f.follow==="yes")f.blockers=[];renderForm()};
+const toggle=(arr,v)=>arr.includes(v)?arr.filter(x=>x!==v):[...arr,v];
+$("why").onclick=e=>{const b=e.target.closest("button");if(!b)return;f.blockers=toggle(f.blockers,b.dataset.v);b.setAttribute("aria-pressed",f.blockers.includes(b.dataset.v))};
+$("pr").onclick=e=>{const b=e.target.closest("button");if(!b)return;f.practices=toggle(f.practices,b.dataset.v);b.setAttribute("aria-pressed",f.practices.includes(b.dataset.v));$("other").classList.toggle("hide",!f.practices.includes("Other"))};
+$("vals").onclick=e=>{const b=e.target.closest("button");if(!b)return;f.values=toggle(f.values||[],b.dataset.v);b.setAttribute("aria-pressed",f.values.includes(b.dataset.v))};
+$("valSave").onclick=saveValues;
+$("valEdit").onclick=()=>renderValues(true);
+$("en").onclick=e=>{const b=e.target.closest("button");if(!b)return;f.energy=+b.dataset.v;scale($("en"),f.energy)};
+$("md").onclick=e=>{const b=e.target.closest("button");if(!b)return;f.mood=+b.dataset.v;scale($("md"),f.mood)};
+$("other").oninput=e=>{f.other=e.target.value};
+$("tom").oninput=e=>{f.tomorrow=e.target.value};
+$("note").oninput=e=>{f.note=e.target.value};
+
+$("save").onclick=async()=>{
+  if(!f.follow&&!f.practices.length&&!f.mood&&!f.energy&&!(f.values||[]).length){$("msg").textContent="Tap at least one thing first.";return}
+  const e={...f};
+  if(!e.intended)e.intended=prevIntention(e.date);
+  e.savedAt=entries[e.date]?.savedAt||new Date().toISOString();
+  e.updatedAt=new Date().toISOString();
+  entries[e.date]=e;saveLocal();
+  $("msg").textContent="Saving…";
+  if(db){
+    try{await db.doc("entries/"+e.date).set(e);$("msg").textContent="Saved. See you tomorrow."}
+    catch(err){$("msg").textContent="Saved on this device only. It will retry next time you save."}
+  }else $("msg").textContent="Saved on this phone.";
+  $("exists").textContent="· editing saved entry";
+  renderPatterns();
+};
+
+/* ---------- tabs ---------- */
+function show(v){
+  const pat=v==="patterns";
+  $("v-log").classList.toggle("hide",pat);$("v-pat").classList.toggle("hide",!pat);
+  $("t-log").setAttribute("aria-selected",!pat);$("t-pat").setAttribute("aria-selected",pat);
+  if(pat)renderPatterns();
+}
+$("t-log").onclick=()=>{history.replaceState(null,"","#");show("log")};
+$("t-pat").onclick=()=>{location.hash="patterns"};
+addEventListener("hashchange",()=>show(location.hash==="#patterns"?"patterns":"log"));
+
+/* ---------- patterns ---------- */
+const avg=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:null;
+const ftScore=v=>v==="yes"?1:v==="partly"?.5:v==="no"?0:null;
+function bar(label,frac,txt,cls){return`<div class="hb"><span>${esc(label)}</span><div class="t"><i class="${cls||""}" style="width:${Math.round((frac||0)*100)}%"></i></div><em>${esc(txt)}</em></div>`}
+
+function renderPatterns(){
+  const all=Object.values(entries).sort((a,b)=>a.date<b.date?1:-1);
+  const t=today();
+  const inLast=(e,n)=>e.date>addDays(t,-n)&&e.date<=t;
+  const rated=a=>a.filter(e=>ftScore(e.follow)!==null);
+  const rate=a=>{const r=rated(a);return r.length?Math.round(avg(r.map(e=>ftScore(e.follow)))*100)+"%":"–"};
+  const last7=all.filter(e=>inLast(e,7)),last30=all.filter(e=>inLast(e,30));
+  const moods=last7.filter(e=>e.mood).map(e=>e.mood);
+  let lc="";try{lc=localStorage.getItem(LK+"-lastcopy")||""}catch(e){}
+  $("cmsg").textContent=all.length&&(!lc||lc<addDays(t,-7))?"Not sent to your Claude log for over a week.":"";
+  $("figs").innerHTML=[
+    [all.length,"nights logged"],
+    [rate(last7),"follow-through, last 7 days"],
+    [rate(last30),"follow-through, last 30 days"],
+    [moods.length?avg(moods).toFixed(1):"–","average mood, last 7 days"]
+  ].map(([b,s])=>`<div class="fig"><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join("");
+
+  // calendar: 6 weeks ending this week, Monday first
+  const td=parse(t),dow=(td.getDay()+6)%7,start=addDays(t,-dow-35);
+  $("wkh").innerHTML=["M","T","W","T","F","S","S"].map(d=>`<span>${d}</span>`).join("");
+  let cells="";
+  for(let i=0;i<42;i++){
+    const d=addDays(start,i),e=entries[d];
+    const c=!e?"":e.follow==="yes"?"y":e.follow==="partly"?"p":e.follow==="no"?"n":"e";
+    cells+=d>t?`<div style="border:0"></div>`:`<div class="${c}${d===t?" today":""}" title="${esc(nice(d))}">${parse(d).getDate()}</div>`;
+  }
+  $("cal").innerHTML=cells;
+
+  // practice comparison
+  const withMood=all.filter(e=>e.mood);
+  $("cmpHint").textContent=withMood.length<14
+    ?`You have ${withMood.length} night${withMood.length===1?"":"s"} with a mood rating. Treat these as hints until you have about 4 weeks; faded rows have fewer than 5 nights on one side.`
+    :"Orange is mood on days you did it, lavender on days you didn't. Faded rows have fewer than 5 nights on one side, so don't trust them yet.";
+  $("cmp").innerHTML=PRACTICES.filter(p=>p!=="Other").map(p=>{
+    const yes=withMood.filter(e=>e.practices.includes(p)),no=withMood.filter(e=>!e.practices.includes(p));
+    const a=avg(yes.map(e=>e.mood)),b=avg(no.map(e=>e.mood));
+    const thin=yes.length<5||no.length<5;
+    const ftY=rate(all.filter(e=>e.practices.includes(p)));
+    return`<div class="cmp${thin?" thin":""}"><div class="h"><strong>${esc(p)}</strong><small>done ${yes.length} of ${withMood.length} nights · follow-through when done ${esc(ftY)}</small></div>`+
+      bar("Did it",a?a/5:0,a?a.toFixed(1):"–")+bar("Didn't",b?b/5:0,b?b.toFixed(1):"–","s")+`</div>`;
+  }).join("")||`<p class="empty">Nothing yet.</p>`;
+
+  // values
+  const rows=all.filter(e=>e.mood||e.energy);
+  $("vcmp").innerHTML=valueNames.length?valueNames.map(v=>{
+    const y=rows.filter(e=>(e.values||[]).includes(v)),n=rows.filter(e=>!(e.values||[]).includes(v));
+    const m=(a,k)=>{const x=avg(a.filter(e=>e[k]).map(e=>e[k]));return x};
+    const thin=y.length<5||n.length<5;
+    const f2=x=>x?x.toFixed(1):"–";
+    const my=m(y,"mood"),mn=m(n,"mood"),ey=m(y,"energy"),en=m(n,"energy");
+    return`<div class="cmp${thin?" thin":""}"><div class="h"><strong>${esc(v)}</strong><small>lived ${y.length} of ${rows.length} nights · follow-through those days ${esc(rate(y))}</small></div>`+
+      bar("Mood, lived",my?my/5:0,f2(my))+bar("Mood, not",mn?mn/5:0,f2(mn),"s")+bar("Energy, lived",ey?ey/5:0,f2(ey))+bar("Energy, not",en?en/5:0,f2(en),"s")+`</div>`;
+  }).join(""):`<p class="hint">Name your values on the Tonight tab and this fills in.</p>`;
+
+  // weekday
+  const names=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
+  $("wd").innerHTML=names.map((n,i)=>{
+    const r=rated(all).filter(e=>(parse(e.date).getDay()+6)%7===i);
+    const v=r.length?avg(r.map(e=>ftScore(e.follow))):null;
+    return bar(n,v,v===null?"–":Math.round(v*100)+"%");
+  }).join("");
+
+  // blockers
+  const cnt={};all.forEach(e=>(e.blockers||[]).forEach(b=>cnt[b]=(cnt[b]||0)+1));
+  const top=Object.entries(cnt).sort((a,b)=>b[1]-a[1]),mx=top[0]?.[1]||1;
+  $("bl").innerHTML=top.length?top.map(([k,v])=>bar(k,v/mx,String(v))).join(""):`<p class="hint">Shows up once you mark a night as Partly or No and pick what got in the way.</p>`;
+
+  // recent
+  $("recent").innerHTML=all.length?all.slice(0,14).map(e=>{
+    const fl=e.follow?`<span class="pill ${e.follow[0]}">${esc(e.follow==="yes"?"Followed through":e.follow==="partly"?"Partly":"Didn't")}</span>`:"";
+    const bits=[(e.practices||[]).map(p=>p==="Other"&&e.other?e.other:p).join(", "),e.energy?"energy "+e.energy:"",e.mood?"mood "+e.mood:""].filter(Boolean).join(" · ");
+    return`<li><div><span class="d">${esc(nice(e.date))}</span>${fl}<div class="m">${esc(bits)}</div>${e.note?`<div class="m">${esc(e.note)}</div>`:""}</div><button class="ghost" data-d="${esc(e.date)}">Edit</button></li>`;
+  }).join(""):`<li class="empty">No entries yet. Your first one takes two minutes.</li>`;
+}
+$("recent").onclick=e=>{const b=e.target.closest("button[data-d]");if(!b)return;load(b.dataset.d);history.replaceState(null,"","#");show("log");scrollTo(0,0)};
+
+const COLS=["date","follow","intended","blockers","values","practices","other","energy","mood","tomorrow","note","updatedAt"];
+function parseCSV(t){const rows=[];let row=[],c="",q=false;for(let i=0;i<t.length;i++){const ch=t[i];if(q){if(ch=='"'){if(t[i+1]=='"'){c+='"';i++}else q=false}else c+=ch}else if(ch=='"')q=true;else if(ch==","){row.push(c);c=""}else if(ch=="\n"||ch=="\r"){if(ch=="\r"&&t[i+1]=="\n")i++;row.push(c);rows.push(row);row=[];c=""}else c+=ch}if(c||row.length){row.push(c);rows.push(row)}return rows.filter(r=>r.some(x=>x.trim()))}
+if($("impGo"))$("impGo").onclick=async()=>{
+  const rows=parseCSV($("imp").value.trim());if(rows.length<2){$("imsg").textContent="Nothing to import.";return}
+  const h=rows[0].map(x=>x.trim());const L=["blockers","values","practices"];let n=0;
+  for(const r of rows.slice(1)){
+    const o=blank("");h.forEach((k,i)=>{if(!COLS.includes(k))return;let v=r[i]??"";if(L.includes(k))v=v?v.split("; ").filter(Boolean):[];else if(k==="energy"||k==="mood")v=Math.max(0,Math.min(5,+v||0));o[k]=v});
+    if(!/^\d{4}-\d{2}-\d{2}$/.test(o.date))continue;if(!["yes","partly","no"].includes(o.follow))o.follow="";
+    o.updatedAt=o.updatedAt||new Date().toISOString();const ex=entries[o.date];
+    if(ex&&(ex.updatedAt||"")>=o.updatedAt)continue;
+    o.savedAt=ex?.savedAt||o.updatedAt;entries[o.date]=o;n++;
+    if(db)try{await db.doc("entries/"+o.date).set(o)}catch(e){}
+  }
+  saveLocal();renderPatterns();$("imsg").textContent=n?`Imported ${n} night${n===1?"":"s"}.`:"Nothing newer to import.";if(n)$("imp").value="";
+};
+$("copy").onclick=async()=>{
+  const cols=COLS;
+  const q=v=>'"'+String(Array.isArray(v)?v.join("; "):v??"").replace(/"/g,'""')+'"';
+  const rows=Object.values(entries).sort((a,b)=>a.date<b.date?-1:1).map(e=>cols.map(c=>q(e[c])).join(","));
+  try{await navigator.clipboard.writeText([cols.join(","),...rows].join("\n"));$("cmsg").textContent="Copied. Paste it into Import on your Claude log.";try{localStorage.setItem(LK+"-lastcopy",today())}catch(e){}}
+  catch(err){$("cmsg").textContent="Your browser blocked copying."}
+};
+
+/* ---------- start ---------- */
+load(today());
+show(location.hash==="#patterns"?"patterns":"log");
+$("store").textContent="Works with no signal. Entries live on this phone: tap Patterns, then Copy, and paste into your Claude log every week or so.";
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
+}
+</script>
+</body>
+</html>
